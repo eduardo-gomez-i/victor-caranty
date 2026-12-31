@@ -16,6 +16,7 @@ export default async function AdminUsersPage() {
       id: true,
       name: true,
       email: true,
+      phone: true,
       role: true,
       createdAt: true,
     }
@@ -35,6 +36,7 @@ export default async function AdminUsersPage() {
               <TableRow>
                 <TableHead>Nombre</TableHead>
                 <TableHead>Email</TableHead>
+                <TableHead>Teléfono</TableHead>
                 <TableHead>Rol</TableHead>
                 <TableHead>Fecha de registro</TableHead>
                 <TableHead className="text-right">Acciones</TableHead>
@@ -45,6 +47,9 @@ export default async function AdminUsersPage() {
                 <TableRow key={user.id}>
                   <TableCell className="font-medium text-gray-900">{user.name || 'Sin nombre'}</TableCell>
                   <TableCell className="text-gray-700">{user.email}</TableCell>
+                  <TableCell className="text-gray-700 whitespace-nowrap">
+                    {user.phone ? <a href={`tel:${user.phone}`} className="hover:underline">{user.phone}</a> : '-'}
+                  </TableCell>
                   <TableCell>
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                       user.role === 'ADMIN' ? 'bg-purple-100 text-purple-900' : 'bg-gray-100 text-gray-900'
@@ -68,7 +73,7 @@ export default async function AdminUsersPage() {
               ))}
               {users.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-8 text-gray-700">
+                  <TableCell colSpan={6} className="text-center py-8 text-gray-700">
                     No hay usuarios registrados
                   </TableCell>
                 </TableRow>
